@@ -1,0 +1,56 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "HSC Bed Tracker demo",
+		"description": "The HSC Bed Tracker plugin and theme with made-up shelters, households and demo logins.",
+		"author": "cderenburger"
+	},
+	"landingPage": "/try-the-demo/",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": false
+	},
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"HSC_DEMO": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/cderenburger/hsc-bed-tracker-demo/main/hsc-bed-tracker.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/cderenburger/hsc-bed-tracker-demo/main/hsc-theme.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/hsc-demo.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/cderenburger/hsc-bed-tracker-demo/main/hsc-demo.php"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'timezone_string', 'America/Los_Angeles' ); require_once HSC_BT_DIR . 'includes/class-demo.php'; HSC_BT_Demo::seed(); update_option( 'blogname', 'Kitsap Shelter Beds' ); if ( ! get_page_by_path( 'try-the-demo' ) ) { wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Try the demo', 'post_name' => 'try-the-demo', 'post_content' => '<!-- wp:shortcode -->[hsc_demo_picker]<!-- /wp:shortcode -->' ) ); } global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%postname%/' ); flush_rewrite_rules();"
+		}
+	]
+}
