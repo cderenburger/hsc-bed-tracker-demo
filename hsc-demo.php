@@ -20,7 +20,7 @@ if ( ! defined( 'HSC_DEMO' ) || ! HSC_DEMO ) {
 function hsc_demo_people(): array {
 	return array(
 		'navigator' => array( 'Navigator', 'Nina, HSC coordinated entry. Finds an open bed, holds it, or adds a household to a shelter\'s referral list.' ),
-		'shelter'   => array( 'Shelter staff: Kitsap Rescue Mission', 'Sam. Updates the Men\'s Shelter and Family Pods counts and works their referral lists.' ),
+		'shelter'   => array( 'Shelter staff: Kitsap Rescue Mission', 'Sam. Updates the men\'s, women\'s and family pods and works their referral lists.' ),
 		'women'     => array( 'Shelter staff: Women and Children\'s Shelter', 'Wren. Flexible rooms that take a family or are shared by single women.' ),
 		'oasis'     => array( 'Shelter staff: Coffee Oasis', 'Olivia. Youth Shelter, ages 16 to 20, updated weekly.' ),
 		'salvation' => array( 'Shelter staff: Salvation Army', 'Sal. Drop-in shelter: sets tonight\'s status for the public page.' ),
