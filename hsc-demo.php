@@ -20,6 +20,8 @@ if ( ! defined( 'HSC_DEMO' ) || ! HSC_DEMO ) {
 function hsc_demo_people(): array {
 	return array(
 		'navigator' => array( 'Navigator', 'Nina, HSC coordinated entry. Finds an open bed, holds it, or adds a household to a shelter\'s referral list.' ),
+		'outreach'  => array( 'Outreach', 'Omar, street outreach. Everything a navigator can do, plus "Place today": takes an open bed at once for someone he will drive to shelter today.' ),
+		'viewer'    => array( 'Viewer', 'Val, a case worker. Looks only: the bed board, drop-in status and shelter pages. No referral lists, and can\'t hold, place or update.' ),
 		'shelter'   => array( 'Shelter staff: Kitsap Rescue Mission', 'Sam. Updates the men\'s, women\'s and family pods and works their referral lists.' ),
 		'women'     => array( 'Shelter staff: Women and Children\'s Shelter', 'Wren. Flexible rooms that take a family or are shared by single women.' ),
 		'oasis'     => array( 'Shelter staff: Coffee Oasis', 'Olivia. Youth Shelter, ages 16 to 20, updated weekly.' ),
@@ -85,7 +87,7 @@ add_shortcode(
 			'Not logged in: the drop-in and severe weather status page anyone can see.'
 		);
 		$out .= '</div>';
-		$out .= '<p>To start over with fresh demo data, open the demo link again. To log in the usual way, use any user name above (navigator, shelter, women, oasis, salvation, lead) with the password <strong>try-the-tracker</strong>.</p>';
+		$out .= '<p>To start over with fresh demo data, open the demo link again. To log in the usual way, use any user name above (navigator, outreach, viewer, shelter, women, oasis, salvation, lead) with the password <strong>try-the-tracker</strong>.</p>';
 		return $out . '</div>';
 	}
 );
